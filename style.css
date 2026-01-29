@@ -1,0 +1,187 @@
+/* =========================================
+   PALETA TECNOLÓGICA & VARIABLES
+   ========================================= */
+:root {
+    --cyan: #00f2ff;
+    --dark: #02060a;
+    --gray-card: rgba(11, 20, 29, 0.9);
+    --white: #e0f7fa;
+    --transition-smooth: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   CONFIGURACIÓN DE SCROLL & BASE
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { 
+    scroll-behavior: smooth; 
+    scroll-snap-type: y mandatory; 
+    overscroll-behavior-y: none;
+    background-color: var(--dark);
+}
+
+body { 
+    font-family: 'JetBrains Mono', monospace; 
+    color: var(--white); 
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Barra de Progreso */
+.progress-container { position: fixed; top: 0; width: 100%; height: 4px; background: rgba(0,0,0,0.5); z-index: 2000; }
+.progress-bar { height: 100%; background: var(--cyan); width: 0%; box-shadow: 0 0 15px var(--cyan); }
+
+/* =========================================
+   LAYOUT DE SECCIONES (2 COLUMNAS)
+   ========================================= */
+.full-section { 
+    height: 100vh; 
+    width: 100%; 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    scroll-snap-align: start; 
+    scroll-snap-stop: always;
+    overflow: hidden; 
+}
+
+.container-grid {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* 60% Texto | 40% Video Lateral */
+    gap: 60px;
+    width: 100%;
+    padding: 0 8%;
+    align-items: center;
+}
+
+/* Fondo y Overlay */
+.bg-media { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    object-fit: cover; z-index: 1; opacity: 0.4;
+    filter: saturate(0.5) brightness(0.6);
+}
+
+.overlay { 
+    position: absolute; width: 100%; height: 100%; 
+    background: linear-gradient(90deg, var(--dark) 30%, transparent 100%); 
+    z-index: 2; 
+}
+
+/* =========================================
+   ESTILOS DE TEXTO
+   ========================================= */
+.text-content h2 { 
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem; 
+    color: var(--cyan); 
+    margin-bottom: 25px; 
+    text-transform: uppercase; 
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+}
+
+.text-content p { 
+    font-size: 1.1rem; 
+    line-height: 1.8; 
+    opacity: 0.9; 
+    max-width: 650px; 
+}
+
+/* =========================================
+   CONTENIDO DERECHO (VIDEOS LATERALES)
+   ========================================= */
+.side-media-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 4;
+}
+
+.ad-box {
+    background: var(--gray-card);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    padding: 15px;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.ad-box:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+/* Contenedor y Video dentro del Ad Box */
+.video-wrapper, .mini-video {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    background: #000;
+}
+
+.ad-box video, .ad-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    filter: brightness(0.8) contrast(1.2) hue-rotate(150deg); /* Tinte tecnológico */
+    transition: 0.5s ease;
+}
+
+.ad-box:hover video, .ad-box:hover img {
+    filter: brightness(1.1) contrast(1) hue-rotate(0deg); /* Color real al hover */
+}
+
+.ad-label {
+    font-size: 0.65rem;
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* =========================================
+   ELEMENTOS DE INTERFAZ
+   ========================================= */
+header { position: fixed; top: 0; padding: 40px 5%; z-index: 1000; }
+.logo { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.2rem; 
+    border-left: 4px solid var(--cyan); 
+    padding-left: 15px; 
+    color: var(--cyan);
+    letter-spacing: 4px;
+}
+
+.side-nav { position: fixed; right: 40px; top: 50%; transform: translateY(-50%); z-index: 1001; display: flex; flex-direction: column; gap: 20px; }
+.dot { width: 10px; height: 10px; border: 1px solid var(--cyan); border-radius: 2px; transition: 0.3s; position: relative; }
+.dot.active, .dot:hover { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); transform: rotate(45deg); }
+
+.audio-player { 
+    position: fixed; bottom: 30px; left: 30px; z-index: 1001; 
+    background: var(--gray-card); padding: 10px 20px; 
+    border: 1px solid var(--cyan); border-radius: 4px; 
+    display: flex; align-items: center; gap: 15px;
+}
+
+audio { height: 25px; filter: invert(1) hue-rotate(180deg) brightness(1.5); width: 150px; }
+
+/* Sección Final Diferenciada */
+.tech-end { background: #050f1a; border-top: 1px solid var(--cyan); }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+    .container-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+    .text-content p { margin: 0 auto; }
+    .side-media-slot { max-width: 400px; margin: 0 auto; }
+}
